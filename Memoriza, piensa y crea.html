@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memoriza, piensa y crea</title>
+<style>
+:root{--bg:#f1f2f8;--card:#fff;--ink:#1d2340;--mut:#5c6384;--line:#d9dcec;--mem:#13817f;--mot:#d9691c;--pen:#6644d4;--ok:#1b8a4b;--bad:#c23b3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1c1f3b;--ink:#eceefb;--mut:#a3a8cc;--line:#31365e;--mem:#3fc7c3;--mot:#ff9d57;--pen:#a28cff;--ok:#5fd18c;--bad:#ff7d7d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142a;--card:#1c1f3b;--ink:#eceefb;--mut:#a3a8cc;--line:#31365e;--mem:#3fc7c3;--mot:#ff9d57;--pen:#a28cff;--ok:#5fd18c;--bad:#ff7d7d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font:800 clamp(28px,6vw,40px)/1.1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:8px 0 6px}
+h2{font:700 22px/1.2 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:0 0 10px}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:6px 0}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:12px 0 16px;padding-bottom:4px}
+nav button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pill{border-left:6px solid var(--c);background:var(--card);border-radius:10px;padding:10px 12px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pill b{color:var(--c)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;background:var(--pen);color:#fff;cursor:pointer;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--mot);outline-offset:2px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen);font-weight:600}
+textarea,input[type=number],input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:inherit}
+input[type=range]{width:100%;accent-color:var(--mot)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.w{background:var(--bg);border:2px solid var(--mem);border-radius:14px;padding:14px 8px;text-align:center;font-weight:800;letter-spacing:.04em}
+.w span{display:block;font-size:30px;line-height:1.2}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--pen));border-radius:99px;transition:width .5s}
+.hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.hud small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1.5px solid var(--pen);color:var(--pen);background:transparent;border-radius:99px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
+.msg{padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin:10px 0}
+.good{color:var(--ok);font-weight:700}.warn{color:var(--bad);font-weight:700}
+.big{font:800 52px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.q{font:700 40px/1.2 "Bricolage Grotesque",system-ui,sans-serif;text-align:center;margin:14px 0}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;font-weight:700}
+.loop span.n{padding:8px 12px;border-radius:99px;color:#fff}
+ol,ul{padding-left:22px;margin:6px 0}li{margin:4px 0}
+.refs{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Memoriza, piensa y crea</h1>
+<p class="sub">Un reto de 5 minutos para sentir cómo trabajan juntos la memoria, la motivación y el pensamiento.</p>
+<nav id="nav" aria-label="Secciones"></nav>
+<main id="view"></main>
+</div>
+<script>
+var SETS=[
+[["LLAVE","🔑"],["RÍO","🌊"],["ABUELA","👵"],["BICICLETA","🚲"],["LUNA","🌙"],["CAFÉ","☕"],["PUENTE","🌉"],["SEMILLA","🌱"]],
+[["FARO","🗼"],["TREN","🚆"],["MANZANA","🍎"],["GUITARRA","🎸"],["LLUVIA","🌧️"],["ESPEJO","🪞"],["MONTAÑA","⛰️"],["RELOJ","⏰"]],
+[["PLAYA","🏖️"],["LIBRO","📖"],["ZAPATO","👟"],["VELA","🕯️"],["TORMENTA","⛈️"],["MERCADO","🛒"],["PIANO","🎹"],["NIDO","🪺"]]];
+var REASONS=["Me interesa aprender y comprobar mi memoria (motivación intrínseca)","Quiero un buen puntaje y el reconocimiento (motivación extrínseca)","Quiero superarme y demostrarme que puedo (logro)","Quiero entender estos procesos para ejercer mejor como psicólogo/a (sentido profesional)"];
+var STRATS=[["Repetir en voz alta","Repetición: simple, pero poco profunda."],["Imágenes mentales","Usa los emojis: imagina cada objeto en una escena."],["Inventar una historia","Une las palabras en una escena con sentido."],["Agrupar por categorías","Clasifica: objetos, naturaleza, personas, lugares."]];
+var S,timer;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim()}
+function fresh(){S={set:SETS[Math.floor(Math.random()*3)],goal:5,reason:-1,strat:-1,energy:0,rec:[],story:"",used:0,sent:0,self:false,math:0,pM:0,pMo:0,pP:0,phase:"meta"}}
+var TABS=[["inicio","Inicio"],["reglas","Objetivos y reglas"],["jugar","Jugar"],["teoria","Cómo interactúan"]];
+function tab(t){clearInterval(timer);if(t==="jugar"&&(!S||S.phase==="done"&&false)){fresh()}
+document.querySelectorAll("#nav button").forEach(function(b){b.className=b.dataset.t===t?"on":""});
+$("view").innerHTML=PAGES[t]();if(t==="jugar")game();window.scrollTo(0,0)}
+var nav=$("nav");TABS.forEach(function(x){var b=document.createElement("button");b.textContent=x[1];b.dataset.t=x[0];b.onclick=function(){tab(x[0])};nav.appendChild(b)});
+var PAGES={
+inicio:function(){return `<div class="card"><h2>Situación inicial</h2><p>Para un examen necesitas <b style="color:var(--mot)">querer</b> estudiar, <b style="color:var(--mem)">recordar</b> lo aprendido y <b style="color:var(--pen)">pensar</b> para resolver las preguntas. Casi nunca usamos un solo proceso psicológico: casi siempre trabajan juntos.</p>
+<div class="tri"><div class="pill" style="--c:var(--mem)"><b>Memoria</b><br>Proceso básico: codifica, almacena y recupera información.</div><div class="pill" style="--c:var(--mot)"><b>Motivación</b><br>Proceso activador: impulsa, dirige y mantiene la conducta.</div><div class="pill" style="--c:var(--pen)"><b>Pensamiento</b><br>Proceso superior: razona, resuelve y crea.</div></div>
+<p>En este reto fijas una meta, memorizas ocho palabras, resistes una distracción y creas una historia. Al final verás, con tus propios datos, cómo se influyeron los tres procesos.</p>
+<button class="btn" onclick="fresh();tab('jugar')">Empezar el reto</button> <button class="btn alt" onclick="tab('reglas')">Ver objetivos y reglas</button></div>`},
+reglas:function(){return `<div class="card"><h2>Objetivo general</h2><p>Experimentar, mediante un reto breve, cómo la memoria (proceso básico), la motivación (proceso activador) y el pensamiento (proceso superior) se interrelacionan al ejecutar una tarea cognitiva de alto nivel.</p>
+<h3>Objetivos específicos</h3><ol><li>Evidenciar el ciclo codificar–almacenar–recuperar de la memoria y sus límites sin repaso.</li><li>Observar cómo una meta personal y sus razones activan y dirigen el esfuerzo.</li><li>Usar el pensamiento para dar sentido a lo recordado creando una historia.</li><li>Reflexionar sobre cómo estos procesos se integran al estudiar y en el ejercicio de la psicología.</li></ol>
+<h3>Metas medibles</h3><ul><li><b style="color:var(--mot)">Motivación:</b> definir una meta (0 a 8 palabras) y una razón, y cumplir o superar la meta.</li><li><b style="color:var(--mem)">Memoria:</b> recordar al menos 5 de 8 palabras.</li><li><b style="color:var(--pen)">Pensamiento:</b> escribir una historia de máximo 4 líneas con al menos 4 palabras recordadas y sentido propio.</li></ul></div>
+<div class="card"><h2>Reglas</h2><ol><li><b>Meta (motivación):</b> elige cuántas palabras crees recordar y por qué quieres lograrlo.</li><li><b>Estrategia:</b> elige cómo vas a memorizar antes de ver las palabras.</li><li><b>Memoriza (memoria):</b> tienes 30 segundos para ver las 8 palabras.</li><li><b>Distracción (atención):</b> resuelve 5 restas mentales; así no puedes repasar.</li><li><b>Recupera:</b> escribe las palabras que recuerdes, sin mirar.</li><li><b>Crea (pensamiento):</b> escribe una historia de máximo 4 líneas con tus palabras recordadas.</li><li><b>Reflexiona:</b> compara tu meta con tu resultado y responde las preguntas finales.</li></ol>
+<h3>Puntaje (máximo 18)</h3><div class="scroll"><table><tr><th>Proceso</th><th>Cómo se puntúa</th><th>Máx.</th></tr><tr><td>Memoria</td><td>1 punto por palabra recordada</td><td>8</td></tr><tr><td>Motivación</td><td>1 por fijar meta y razón, 1 por usar estrategia, 2 por cumplir o superar la meta</td><td>4</td></tr><tr><td>Pensamiento</td><td>1 por cada palabra usada (hasta 4), 1 por redactar 2 o más frases, 1 por una historia con sentido</td><td>6</td></tr></table></div>
+<p><b>Niveles:</b> 14–18 Mente estratega · 9–13 Buen camino · 0–8 Inténtalo otra vez con otra estrategia.</p>
+<button class="btn" onclick="fresh();tab('jugar')">Jugar ahora</button></div>`},
+teoria:function(){return `<div class="card"><h2>Cómo interactúan los tres procesos</h2>
+<div class="loop"><span class="n" style="background:var(--mot)">Motivación</span>energiza y dirige<span class="n" style="background:var(--mem)">Memoria</span>aporta material<span class="n" style="background:var(--pen)">Pensamiento</span>logra resultados y refuerza<span class="n" style="background:var(--mot)">Motivación</span></div>
+<h3>Qué ocurre en el reto</h3><ul><li><b style="color:var(--mem)">Procesos básicos:</b> la atención y la percepción te permiten ver las palabras; la memoria las codifica, las guarda unos segundos y las recupera. Las restas actúan como distractor: sin repaso, parte de lo almacenado se pierde (Ballesteros Jiménez, 2014).</li>
+<li><b style="color:var(--mot)">Proceso activador:</b> tu meta y tus razones activan y dirigen el esfuerzo. Quien se propone una cifra suele concentrarse más y elegir mejores estrategias, lo que mejora el recuerdo (Montalvo, 2025).</li>
+<li><b style="color:var(--pen)">Proceso superior:</b> al crear la historia, el pensamiento relaciona palabras sin conexión usando el lenguaje y la creatividad (Vigotsky, 2021; Almansa, 2012; Jara, 2012).</li>
+<li><b>Integración:</b> quien recuerda más tiene más material para pensar; quien piensa en una historia recuerda mejor porque une las palabras con sentido; y quien está motivado se esfuerza más en ambos pasos. Cuando el resultado es bueno, la motivación sube y el ciclo continúa.</li></ul>
+<h3>Importancia en la vida diaria y en la psicología</h3><p>Estudiar, trabajar o resolver problemas familiares exige los tres procesos. En un programa escolar o comunitario, el psicólogo debe observarlos juntos para entender por qué una persona rinde, aprende o cambia su conducta.</p>
+<p class="refs">Almansa, P. (2012). Qué es el pensamiento creativo. <i>Index de Enfermería, 21</i>(3), 165–168.<br>Ballesteros Jiménez, S. (2014). <i>Habilidades cognitivas básicas: formación y deterioro</i>. UNED.<br>Jara, V. (2012). Desarrollo del pensamiento y teorías cognitivas para enseñar a pensar y producir conocimientos. <i>Sophia, 12</i>, 53–66.<br>Montalvo, S. (2025). <i>Generalidades de los procesos psicológicos</i> [OVI]. Repositorio Institucional UNAD.<br>Vigotsky, L. S. (2021). <i>Pensamiento y lenguaje</i>. Editorial Pueblo y Educación.</p></div>`}};
+PAGES.jugar=function(){return '<div id="game"></div>'};
+function hud(){var e=Math.max(0,Math.min(100,S.energy));return `<div class="hud" style="--c:var(--mot)"><small>Energía motivacional: <b>${e}%</b></small><div class="bar"><i style="width:${e}%"></i></div></div>`}
+function game(){var g=$("game"),p=S.phase,h="";
+if(p==="meta"){h=`<div class="card"><h2>1. Tu meta</h2><p>¿Cuántas de las 8 palabras crees que recordarás?</p><p class="q" id="gv">${S.goal}</p><input type="range" min="0" max="8" value="${S.goal}" aria-label="Meta de palabras" oninput="S.goal=+this.value;$('gv').textContent=this.value"><p>¿Por qué quieres lograrlo?</p><div class="opts">${REASONS.map(function(r,i){return `<button class="opt ${S.reason===i?"sel":""}" onclick="S.reason=${i};game()">${r}</button>`}).join("")}</div>
+<p>¿Cómo vas a memorizar?</p><div class="opts">${STRATS.map(function(r,i){return `<button class="opt ${S.strat===i?"sel":""}" onclick="S.strat=${i};game()"><b>${r[0]}</b><br><small>${r[1]}</small></button>`}).join("")}</div>
+<button class="btn" ${S.reason<0||S.strat<0?"disabled":""} onclick="startStudy()">Estoy listo</button></div>`}
+if(p==="study"){h=hud()+`<div class="card" style="--c:var(--mem)"><h2>2. Memoriza</h2><p>Estrategia: <b>${STRATS[S.strat][0]}</b>. Tienes <b id="t">30</b> segundos.</p><div class="bar" style="--c:var(--mem)"><i id="tb" style="width:100%"></i></div><div class="words">${S.set.map(function(w){return `<div class="w"><span>${w[1]}</span>${w[0]}</div>`}).join("")}</div><button class="btn" onclick="toDistract()">Ya los memoricé</button></div>`}
+if(p==="distract"){h=hud()+`<div class="card"><h2>3. Distracción</h2><p>Resuelve la resta mental. Esto evita que repases las palabras.</p><p class="q" id="mq"></p><input type="number" id="ma" inputmode="numeric" aria-label="Respuesta" autofocus><button class="btn" onclick="mathNext()">Responder</button><p class="sub" id="mp"></p></div>`}
+if(p==="recall"){h=hud()+`<div class="card"><h2>4. Recupera</h2><p>Escribe todas las palabras que recuerdes, separadas por comas o espacios. No mires.</p><textarea id="ra" rows="3" placeholder="llave, río, ..."></textarea><button class="btn" onclick="checkRecall()">Comprobar</button></div>`}
+if(p==="recalled"){var ok=S.rec.length>=S.goal;h=hud()+`<div class="card"><h2>Resultado de tu memoria</h2><p class="big" style="color:var(--mem)">${S.rec.length}/8</p><p>Recordaste: <b>${S.rec.length?esc(S.rec.join(", ")):"ninguna palabra"}</b></p><div class="msg">${ok?'<span class="good">Cumpliste tu meta ('+S.goal+').</span> Tu energía motivacional sube: lograr algo refuerza las ganas de seguir.':'<span class="warn">No llegaste a tu meta ('+S.goal+').</span> Tu energía baja un poco. Un fallo informa: ¿cambiarías de estrategia?'}</div><button class="btn" onclick="S.phase='story';game()">Crear mi historia</button></div>`}
+if(p==="story"){var base=S.rec.length?S.rec:S.set.map(function(w){return w[0]});h=hud()+`<div class="card" style="--c:var(--pen)"><h2>5. Crea</h2><p>Escribe una historia de máximo 4 líneas con sentido. ${S.rec.length?"Toca una palabra para insertarla:":"No recordaste ninguna: mira la lista y observa qué te faltó. Usa estas palabras:"}</p><div class="chips">${base.map(function(w){return `<button class="chip" onclick="ins('${w}')">${w}</button>`}).join("")}</div><textarea id="st" rows="5" maxlength="420" placeholder="Érase una vez..."></textarea><label style="display:block;margin-top:8px"><input type="checkbox" id="sf"> Mi historia tiene inicio, conflicto y final, y tiene sentido.</label><button class="btn" onclick="finish()">Terminar</button></div>`}
+if(p==="done")h=results();
+g.innerHTML=h}
+function startStudy(){S.energy=40+15+(S.goal>=4&&S.goal<=7?15:5);S.phase="study";game();var t=30;timer=setInterval(function(){t--;if($("t")){$("t").textContent=t;$("tb").style.width=(t/30*100)+"%"}if(t<=0)toDistract()},1000)}
+function toDistract(){clearInterval(timer);S.phase="distract";S.mi=0;S.math=0;game();mathShow()}
+function mathShow(){var a=40+Math.floor(Math.random()*50),b=3+Math.floor(Math.random()*6);S.ans=a-b;$("mq").textContent=a+" − "+b+" = ?";$("mp").textContent="Operación "+(S.mi+1)+" de 5";$("ma").value="";$("ma").focus()}
+function mathNext(){if($("ma").value==="")return;if(+$("ma").value===S.ans)S.math++;S.mi++;if(S.mi>=5){S.phase="recall";game()}else mathShow()}
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S&&S.phase==="distract")mathNext()});
+function checkRecall(){var t=norm($("ra").value).split(/[^A-ZÑ]+/).filter(Boolean);S.rec=S.set.map(function(w){return w[0]}).filter(function(w){return t.indexOf(norm(w))>-1});S.energy+=S.rec.length>=S.goal?20:-10;S.phase="recalled";game()}
+function ins(w){var t=$("st");t.value+=(t.value&&!/\s$/.test(t.value)?" ":"")+w+" ";t.focus()}
+function finish(){var txt=$("st").value.trim();S.story=txt;S.self=$("sf").checked;var n=norm(txt),base=S.rec.length?S.rec:[];S.used=base.filter(function(w){return n.indexOf(norm(w))>-1}).length;S.sent=txt.split(/[.!?]+/).filter(function(x){return x.trim().length>3}).length;
+S.pM=S.rec.length;S.pMo=1+1+(S.rec.length>=S.goal?2:0);S.pP=Math.min(4,S.used)+(S.sent>=2?1:0)+(S.self&&txt.length>10?1:0);
+if(S.pP>=4)S.energy+=15;else S.energy-=0;S.phase="done";game()}
+function results(){var tot=S.pM+S.pMo+S.pP,rk=tot>=14?"Mente estratega":tot>=9?"Buen camino":"Inténtalo otra vez con otra estrategia",st=STRATS[S.strat][0];
+var bar=function(l,v,m,c){return `<p style="margin:10px 0 2px"><b>${l}</b>: ${v}/${m}</p><div class="bar" style="--c:${c}"><i style="width:${v/m*100}%"></i></div>`};
+var rep="Reto Memoriza, piensa y crea\nMeta: "+S.goal+" | Recordadas: "+S.rec.length+"/8 | Estrategia: "+st+"\nRestas correctas: "+S.math+"/5\nPuntaje: "+tot+"/18 ("+rk+")\nHistoria: "+S.story;
+return hud()+`<div class="card"><h2>Tu resultado</h2><p class="big">${tot}<small style="font-size:20px">/18</small></p><p><b>${rk}</b></p>${bar("Memoria",S.pM,8,"var(--mem)")}${bar("Motivación",S.pMo,4,"var(--mot)")}${bar("Pensamiento",S.pP,6,"var(--pen)")}</div>
+<div class="card"><h2>Cómo interactuaron tus procesos</h2>
+<p><b style="color:var(--mot)">Motivación → memoria.</b> Te propusiste ${S.goal} palabras y recordaste ${S.rec.length}: ${S.rec.length>=S.goal?"cumpliste tu meta, y eso elevó tu energía":"quedaste por debajo, y eso bajó tu energía"}. Elegiste la estrategia “${st}”.</p>
+<p><b style="color:var(--mem)">Memoria → pensamiento.</b> Tuviste ${S.rec.length} palabras como materia prima y usaste ${S.used} en tu historia. ${S.rec.length<4?"Con menos material, al pensamiento le queda menos para construir.":"Más recuerdo significó más material para crear."}</p>
+<p><b style="color:var(--pen)">Pensamiento → motivación.</b> ${S.pP>=4?"Lograr una historia con sentido refuerza las ganas de seguir: el ciclo se retroalimenta.":"Una historia más débil aporta menos refuerzo: probar otra estrategia puede reactivar el ciclo."} Atención: acertaste ${S.math}/5 restas, que fueron tu distracción.</p></div>
+<div class="card"><h2>Tu historia</h2><p>${esc(S.story)||"(sin historia)"}</p></div>
+<div class="card"><h2>Reflexión final</h2><ul><li>¿Qué estrategia usaste para recordar y funcionó?</li><li>¿Qué te motivó a esforzarte?</li><li>¿En qué se parece este reto a estudiar para un parcial o a trabajar con una comunidad?</li></ul><textarea rows="3" id="ref" placeholder="Escribe tu reflexión aquí"></textarea><textarea rows="5" id="rp" readonly style="margin-top:8px">${esc(rep)}</textarea><button class="btn alt" onclick="cp()">Copiar mi resumen</button> <button class="btn" onclick="fresh();game()">Jugar otra vez con otra estrategia</button><p class="sub" id="cm"></p></div>`}
+function cp(){var t=$("rp");t.select();try{navigator.clipboard.writeText(t.value);$("cm").textContent="Resumen copiado."}catch(e){$("cm").textContent="Selecciona el texto y cópialo manualmente."}}
+fresh();tab("inicio");
+</script>
+</body>
+</html>
